@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conte Fácil — Caixa Itaipú Conveniência</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-soft: #1e293b;
+      --card: #ffffff;
+      --card-soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --green: #16a34a;
+      --green-soft: #dcfce7;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --shadow: 0 10px 30px rgba(15, 23, 42, .08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(160deg, #0f172a 0%, #1e293b 45%, #0f172a 100%);
+      min-height: 100vh;
+      color: var(--text);
+      padding: 24px 16px 60px;
+    }
+
+    .container { max-width: 1080px; margin: 0 auto; }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      display: grid; place-items: center;
+      font-size: 26px;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, .35);
+    }
+    .brand h1 {
+      color: #fff;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -.02em;
+    }
+    .brand p { color: #94a3b8; font-size: .85rem; font-weight: 500; }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: .85rem;
+      background: #334155;
+      color: #cbd5e1;
+      border: 1px solid #475569;
+    }
+    .status-badge .dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: #94a3b8;
+    }
+    .status-badge.open { background: #052e16; color: #86efac; border-color: #166534; }
+    .status-badge.open .dot { background: #22c55e; box-shadow: 0 0 0 4px rgba(34,197,94,.25); }
+    .status-badge.closed { background: #450a0a; color: #fca5a5; border-color: #7f1d1d; }
+    .status-badge.closed .dot { background: #ef4444; }
+
+    /* Card */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+    .card-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .card-header h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card-header h2 .num {
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-size: .8rem;
+      display: grid; place-items: center;
+      font-weight: 800;
+    }
+    .card-body { padding: 22px 24px; }
+
+    /* Notas grid */
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+    }
+    .note-item {
+      background: var(--card-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      transition: .15s;
+    }
+    .note-item:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+    }
+    .note-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .note-value {
+      font-weight: 800;
+      font-size: .95rem;
+      color: var(--text);
+    }
+    .note-badge {
+      font-size: .68rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #e0e7ff;
+      color: #3730a3;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .note-input {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: .95rem;
+      font-weight: 600;
+      font-family: inherit;
+      text-align: center;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      transition: .15s;
+    }
+    .note-input:focus { border-color: var(--primary); }
+    .note-input::-webkit-outer-spin-button,
+    .note-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .note-input[type=number] { -moz-appearance: textfield; }
+    .note-subtotal {
+      margin-top: 8px;
+      font-size: .78rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-align: center;
+      min-height: 18px;
+    }
+
+    /* Resumo */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .summary-box {
+      border-radius: 12px;
+      padding: 18px;
+      border: 1.5px solid var(--border);
+      background: var(--card-soft);
+    }
+    .summary-box .label {
+      font-size: .78rem;
+      font-weight: 700;
+      text-transform: uppercase; 
+      letter-spacing: .05em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .summary-box .value {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -.02em;
+    }
+    .summary-box.total { border-color: #bfdbfe; background: #eff6ff; }
+    .summary-box.total .value { color: var(--primary-dark); }
+    .summary-box.fixed { border-color: #fde68a; background: #fffbeb; }
+    .summary-box.fixed .value { color: var(--amber); }
+    .summary-box.diff { border-color: #bbf7d0; background: #f0fdf4; }
+    .summary-box.diff .value { color: var(--green); }
+    .summary-box.diff.negative { border-color: #fecaca; background: #fef2f2; }
+    .summary-box.diff.negative .value { color: var(--red); }
+
+    /* Input valor fixo */
+    .fixed-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .fixed-row label { font-weight: 600; font-size: .9rem; color: var(--muted); }
+    .fixed-input {
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-family: inherit;
+      width: 160px;
+      outline: none;
+      color: var(--amber);
+      background: #fff;
+    }
+    .fixed-input:focus { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(217,119,6,.12); }
+
+    /* Botões */
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .btn {
+      padding: 13px 22px;
+      border-radius: 12px;
+      border: none;
+      font-family: inherit;
+      font-size: .92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn:active { transform: scale(.98); }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 6px 16px rgba(37,99,235,.3); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-success { background: var(--green); color: #fff; box-shadow: 0 6px 16px rgba(22,163,74,.3); }
+    .btn-success:hover { background: #15803d; }
+    .btn-ghost { background: #e2e8f0; color: #334155; }
+    .btn-ghost:hover { background: #cbd5e1; }
+    .btn-danger { background: var(--red); color: #fff; }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+    /* Histórico */
+    .history-empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 30px 10px;
+      font-size: .9rem;
+    }
+    .history-list { display: flex; flex-direction: column; gap: 10px; }
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card-soft);
+      flex-wrap: wrap;
+    }
+    .history-item .info { display: flex; flex-direction: column; gap: 3px; }
+    .history-item .info .type {
+      font-weight: 700;
+      font-size: .88rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .history-item .info .time { font-size: .75rem; color: var(--muted); font-weight: 500; }
+    .history-item .amount { font-weight: 800; font-size: 1.05rem; }
+    .tag {
+      font-size: .68rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .tag.open { background: var(--green-soft); color: var(--green); }
+    .tag.close { background: var(--red-soft); color: var(--red); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #0f172a;
+      color: #fff;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: .9rem;
+      box-shadow: 0 12px 30px rgba(0,0,0,.3);
+      opacity: 0;
+      transition: .3s;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .toast.success { background: #052e16; border: 1px solid #166534; color: #86efac; }
+    .toast.error { background: #450a0a; border: 1px solid #7f1d1d; color: #fca5a5; }
+
+    /* Divider */
+    .divider { height: 1px; background: var(--border); margin: 20px 0; }
+
+    /* Responsivo */
+    @media (max-width: 600px) {
+      body { padding: 16px 10px 50px; }
+      .card-header, .card-body { padding: 16px; }
+      .brand h1 { font-size: 1.1rem; }
+      .summary-box .value { font-size: 1.3rem; }
+      .notes-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="brand">
+        <div class="brand-icon">💰</div>
+        <div>
+          <h1>Conte Fácil</h1>
+          <p>Caixa Itaipú Conveniência</p>
+        </div>
+      </div>
+      <div class="status-badge" id="statusBadge">
+        <span class="dot"></span>
+        <span id="statusText">Caixa Fechado</span>
+      </div>
+    </div>
+
+    <!-- Card Contagem -->
+    <div class="card">
+      <div class="card-header">
+        <h2><span class="num">1</span> Contagem de Notas e Moedas</h2>
+        <button class="btn btn-ghost" id="btnLimpar" style="padding:8px 14px;font-size:.82rem;">Limpar</button>
+      </div>
+      <div class="card-body">
+        <div class="notes-grid" id="notesGrid"></div>
+      </div>
+    </div>
+
+    <!-- Card Resumo -->
+    <div class="card">
+      <div class="card-header">
+        <h2><span class="num">2</span> Resumo do Caixa</h2>
+      </div>
+      <div class="card-body">
+        <div class="summary-grid">
+          <div class="summary-box total">
+            <div class="label">Total Contado</div>
+            <div class="value" id="totalContado">R$ 0,00</div>
+          </div>
+          <div class="summary-box fixed">
+            <div class="label">Valor Fixo (Fundo de Caixa)</div>
+            <div class="value" id="valorFixoDisplay">R$ 600,00</div>
+          </div>
+          <div class="summary-box diff" id="diffBox">
+            <div class="label">Diferença (Contado − Fixo)</div>
+            <div class="value" id="diferenca">R$ 0,00</div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="fixed-row">
+          <label for="valorFixo">Ajustar valor fixo:</label>
+          <input type="number" id="valorFixo" class="fixed-input" value="600" step="0.01" min="0" />
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-success" id="btnAbrir">🔓 Abrir Caixa</button>
+          <button class="btn btn-primary" id="btnFechar">🔒 Fechar Caixa</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card Histórico -->
+    <div class="card">
+      <div class="card-header">
+        <h2><span class="num">3</span> Histórico de Movimentos</h2>
+        <button class="btn btn-ghost" id="btnLimparHistorico" style="padding:8px 14px;font-size:.82rem;">Limpar histórico</button>
+      </div>
+      <div class="card-body">
+        <div id="historyContainer">
+          <div class="history-empty">Nenhum movimento registrado ainda.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ===== Dados das notas (mesma estrutura da planilha) =====
+    const NOTES = [
+      { value: 0.05, label: '5 centavos', badge: 'Moeda' },
+      { value: 0.10, label: '10 centavos', badge: 'Moeda' },
+      { value: 0.25, label: '25 centavos', badge: 'Moeda' },
+      { value: 0.50, label: '50 centavos', badge: 'Moeda' },
+      { value: 1,    label: 'R$ 1', badge: 'Moeda' },
+      { value: 2,    label: 'R$ 2', badge: 'Nota' },
+      { value: 5,    label: 'R$ 5', badge: 'Nota' },
+      { value: 10,   label: 'R$ 10', badge: 'Nota' },
+      { value: 20,   label: 'R$ 20', badge: 'Nota' },
+      { value: 50,   label: 'R$ 50', badge: 'Nota' },
+      { value: 100,  label: 'R$ 100', badge: 'Nota' },
+      { value: 200,  label: 'R$ 200', badge: 'Nota' },
+    ];
+
+    const STORAGE_KEY = 'conte_facil_history_v1';
+    let caixaAberto = false;
+
+    const fmt = (n) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+    // ===== Renderizar inputs =====
+    const notesGrid = document.getElementById('notesGrid');
+    NOTES.forEach((note, i) => {
+      const item = document.createElement('div');
+      item.className = 'note-item';
+      item.innerHTML = `
+        <div class="note-label">
+          <span class="note-value">${note.label}</span>
+          <span class="note-badge">${note.badge}</span>
+        </div>
+        <input type="number" class="note-input" id="qty-${i}" min="0" step="1" placeholder="0" inputmode="numeric" />
+        <div class="note-subtotal" id="sub-${i}">R$ 0,00</div>
+      `;
+      notesGrid.appendChild(item);
+    });
+
+    // ===== Elementos =====
+    const totalContadoEl = document.getElementById('totalContado');
+    const valorFixoDisplay = document.getElementById('valorFixoDisplay');
+    const valorFixoInput = document.getElementById('valorFixo');
+    const diferencaEl = document.getElementById('diferenca');
+    const diffBox = document.getElementById('diffBox');
+    const statusBadge = document.getElementById('statusBadge');
+    const statusText = document.getElementById('statusText');
+    const historyContainer = document.getElementById('historyContainer');
+    const toastEl = document.getElementById('toast');
+
+    // ===== Cálculo =====
+    function calcular() {
+      let total = 0;
+      NOTES.forEach((note, i) => {
+        const qty = parseInt(document.getElementById(`qty-${i}`).value, 10) || 0;
+        const sub = qty * note.value;
+        total += sub;
+        document.getElementById(`sub-${i}`).textContent = fmt(sub);
+      });
+
+      const fixo = parseFloat(valorFixoInput.value) || 0;
+      const diff = total - fixo;
+
+      totalContadoEl.textContent = fmt(total);
+      valorFixoDisplay.textContent = fmt(fixo);
+      diferencaEl.textContent = fmt(diff);
+
+      diffBox.classList.toggle('negative', diff < 0);
+
+      return { total, fixo, diff };
+    }
+
+    // ===== Toast =====
+    let toastTimer;
+    function showToast(msg, type = '') {
+      toastEl.textContent = msg;
+      toastEl.className = 'toast show ' + type;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.className = 'toast ' + type;
+      }, 3000);
+    }
+
+    // ===== Status =====
+    function atualizarStatus() {
+      statusBadge.className = 'status-badge ' + (caixaAberto ? 'open' : 'closed');
+      statusText.textContent = caixaAberto ? 'Caixa Aberto' : 'Caixa Fechado';
+      document.getElementById('btnAbrir').disabled = caixaAberto;
+      document.getElementById('btnFechar').disabled = !caixaAberto;
+    }
+
+    // ===== Histórico =====
+    function getHistory() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch { return []; }
+    }
+    function saveHistory(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+    function renderHistory() {
+      const list = getHistory();
+      if (!list.length) {
+        historyContainer.innerHTML = '<div class="history-empty">Nenhum movimento registrado ainda.</div>';
+        return;
+      }
+      historyContainer.innerHTML = '<div class="history-list">' + list.map(item => {
+        const tipoLabel = item.tipo === 'abertura' ? 'Abertura' : 'Fechamento';
+        const tagClass = item.tipo === 'abertura' ? 'open' : 'close';
+        const sinal = item.tipo === 'abertura' ? '+' : '';
+        return `
+          <div class="history-item">
+            <div class="info">
+              <div class="type">
+                <span class="tag ${tagClass}">${tipoLabel}</span>
+                ${item.data}
+              </div>
+              <div class="time">Total contado: ${fmt(item.total)} • Fixo: ${fmt(item.fixo)} • Diferença: ${fmt(item.diff)}</div>
+            </div>
+            <div class="amount" style="color:${item.diff < 0 ? 'var(--red)' : 'var(--green)'}">
+              ${sinal}${fmt(item.diff)}
+            </div>
+          </div>
+        `;
+      }).join('') + '</div>';
+    }
+
+    function registrarMovimento(tipo) {
+      const { total, fixo, diff } = calcular();
+      const agora = new Date();
+      const dataStr = agora.toLocaleString('pt-BR', {
+        day: '2-digit', month: '2-digit', year: 'numeric',
+        hour: '2-digit', minute: '2-digit'
+      });
+      const list = getHistory();
+      list.unshift({ tipo, data: dataStr, total, fixo, diff });
+      saveHistory(list);
+      renderHistory();
+    }
+
+    // ===== Ações =====
+    document.getElementById('btnAbrir').addEventListener('click', () => {
+      if (caixaAberto) return;
+      caixaAberto = true;
+      atualizarStatus();
+      registrarMovimento('abertura');
+      showToast('Caixa aberto com sucesso!', 'success');
+    });
+
+    document.getElementById('btnFechar').addEventListener('click', () => {
+      if (!caixaAberto) return;
+      caixaAberto = false;
+      atualizarStatus();
+      registrarMovimento('fechamento');
+      showToast('Caixa fechado e registrado!', 'success');
+    });
+
+    document.getElementById('btnLimpar').addEventListener('click', () => {
+      NOTES.forEach((_, i) => {
+        document.getElementById(`qty-${i}`).value = '';
+        document.getElementById(`sub-${i}`).textContent = 'R$ 0,00';
+      });
+      calcular();
+      showToast('Contagem limpa.');
+    });
+
+    document.getElementById('btnLimparHistorico').addEventListener('click', () => {
+      if (confirm('Deseja realmente limpar todo o histórico de movimentos?')) {
+        saveHistory([]);
+        renderHistory();
+        showToast('Histórico limpo.');
+      }
+    });
+
+    // ===== Eventos de cálculo =====
+    document.querySelectorAll('.note-input').forEach(inp => {
+      inp.addEventListener('input', calcular);
+    });
+    valorFixoInput.addEventListener('input', calcular);
+
+    // ===== Init =====
+    calcular();
+    atualizarStatus();
+    renderHistory();
+  </script>
+</body>
+</html>
